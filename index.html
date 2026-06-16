@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Prajukta ❤️</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        padding: 20px;
+    }
+
+    .container {
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 25px;
+        padding: 25px;
+        text-align: center;
+        color: white;
+        max-width: 400px;
+        width: 100%;
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 15px;
+    }
+
+    .photo {
+        width: 220px;
+        height: 280px;
+        object-fit: cover;
+        border-radius: 20px;
+        border: 5px solid white;
+        margin: 15px auto;
+        display: block;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    p {
+        margin-top: 15px;
+        line-height: 1.6;
+        font-size: 1rem;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 25px;
+        background: white;
+        color: #ff4081;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .surprise {
+        display: none;
+        margin-top: 20px;
+        font-size: 1.1rem;
+        animation: fadeIn 1s;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+    }
+
+    @media(max-width: 480px) {
+        h1 {
+            font-size: 1.7rem;
+        }
+
+        .photo {
+            width: 180px;
+            height: 240px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+
+    <h1>🎉 Happy Birthday Prajukta ❤️ 🎉</h1>
+
+    <img src="prajukta.jpg" class="photo" alt="Birthday Photo">
+
+    <p>
+        Happy Birthday, Prajukta! 🎂❤️<br><br>
+
+        Thank you for being such a special part of my life.
+        Your smile brightens even my toughest days, and your presence makes everything feel a little more beautiful.
+
+        May this birthday bring you endless happiness, success, laughter, and all the love you deserve.
+
+        Keep shining, keep dreaming, and never stop being the amazing person you are. ✨🥰
+    </p>
+
+    <button onclick="showSurprise()">
+        Open Your Surprise 🎁
+    </button>
+
+    <div class="surprise" id="surprise">
+        💌 "No matter where life takes us,
+        I hope your heart is always filled with happiness.
+        Happy Birthday, Princess! ❤️👑" 💌
+    </div>
+
+</div>
+
+<script>
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+}
+
+// Confetti
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const pieces = [];
+
+for(let i = 0; i < 150; i++) {
+    pieces.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 8 + 4,
+        speed: Math.random() * 3 + 2,
+        color: `hsl(${Math.random() * 360}, 100%, 50%)`
+    });
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    pieces.forEach(p => {
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+
+        p.y += p.speed;
+
+        if(p.y > canvas.height) {
+            p.y = -10;
+            p.x = Math.random() * canvas.width;
+        }
+    });
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
