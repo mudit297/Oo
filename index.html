@@ -16,28 +16,44 @@
     body {
         background: linear-gradient(135deg, #ff758c, #ff7eb3);
         min-height: 100vh;
+        overflow: hidden;
         display: flex;
         justify-content: center;
         align-items: center;
-        overflow: hidden;
         padding: 20px;
     }
 
     .container {
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
         background: rgba(255,255,255,0.15);
         backdrop-filter: blur(10px);
         border-radius: 25px;
         padding: 25px;
-        text-align: center;
         color: white;
-        max-width: 400px;
-        width: 100%;
         z-index: 2;
     }
 
-    h1 {
-        font-size: 2rem;
-        margin-bottom: 15px;
+    h1, h2 {
+        margin-bottom: 20px;
+    }
+
+    p {
+        line-height: 1.6;
+        margin: 15px 0;
+    }
+
+    button {
+        padding: 12px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        background: white;
+        color: #ff4f81;
+        font-weight: bold;
     }
 
     .photo {
@@ -46,39 +62,13 @@
         object-fit: cover;
         border-radius: 20px;
         border: 5px solid white;
-        margin: 15px auto;
+        margin: 20px auto;
         display: block;
         box-shadow: 0 5px 20px rgba(0,0,0,0.3);
     }
 
-    p {
-        margin-top: 15px;
-        line-height: 1.6;
-        font-size: 1rem;
-    }
-
-    button {
-        margin-top: 20px;
-        padding: 12px 25px;
-        border: none;
-        border-radius: 25px;
-        background: white;
-        color: #ff4081;
-        font-size: 1rem;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    .surprise {
+    .hidden {
         display: none;
-        margin-top: 20px;
-        font-size: 1.1rem;
-        animation: fadeIn 1s;
-    }
-
-    @keyframes fadeIn {
-        from {opacity: 0;}
-        to {opacity: 1;}
     }
 
     canvas {
@@ -88,14 +78,18 @@
         pointer-events: none;
     }
 
-    @media(max-width: 480px) {
-        h1 {
-            font-size: 1.7rem;
-        }
-
+    @media (max-width: 480px) {
         .photo {
             width: 180px;
             height: 240px;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        h2 {
+            font-size: 22px;
         }
     }
 </style>
@@ -107,36 +101,120 @@
 
 <div class="container">
 
-    <h1>🎉 Happy Birthday Prajukta ❤️ 🎉</h1>
+    <!-- Question 1 -->
+    <div id="screen1">
+        <h2>💌 Hey Prajukta...</h2>
+        <p>I made something special for you ❤️<br>
+        Do you want to see what I made?</p>
 
-    <img src="prajukta.jpg" class="photo" alt="Birthday Photo">
+        <button onclick="nextScreen(2)">Yes 🥰</button>
+        <button onclick="alert('Wrong answer 😂 Try again ❤️')">No 😔</button>
+    </div>
 
-    <p>
-        Happy Birthday, Prajukta! 🎂❤️<br><br>
+    <!-- Question 2 -->
+    <div id="screen2" class="hidden">
+        <h2>🐼 Important Question...</h2>
+        <p>Are you a panda?</p>
 
-        Thank you for being such a special part of my life.
-        Your smile brightens even my toughest days, and your presence makes everything feel a little more beautiful.
+        <button onclick="nextScreen(3)">Yes, because I'm cute 🐼</button>
+        <button onclick="alert('Then why are you stealing my heart? 😭❤️')">
+            No 😌
+        </button>
+    </div>
 
-        May this birthday bring you endless happiness, success, laughter, and all the love you deserve.
+    <!-- Question 3 -->
+    <div id="screen3" class="hidden">
+        <h2>👑 Another Important Question...</h2>
+        <p>Who is the prettiest girl in the world?</p>
 
-        Keep shining, keep dreaming, and never stop being the amazing person you are. ✨🥰
-    </p>
+        <button onclick="nextScreen(4)">Me 😌</button>
+        <button onclick="alert('Error 404: Correct answer not found 😂')">
+            Someone else 🤔
+        </button>
+    </div>
 
-    <button onclick="showSurprise()">
-        Open Your Surprise 🎁
-    </button>
+    <!-- Question 4 -->
+    <div id="screen4" class="hidden">
+        <h2>🥺 One Last Question...</h2>
+        <p>Do you know how special you are to me?</p>
 
-    <div class="surprise" id="surprise">
-        💌 "No matter where life takes us,
-        I hope your heart is always filled with happiness.
-        Happy Birthday, Princess! ❤️👑" 💌
+        <button onclick="showBirthday()">Yes ❤️</button>
+        <button onclick="alert(`You're my favorite notification, my biggest comfort, and the reason behind so many smiles. 🥰`)">
+            Tell me 🥹
+        </button>
+    </div>
+
+    <!-- Final Birthday Screen -->
+    <div id="birthday" class="hidden">
+
+        <h1>🎉 Happy Birthday Prajukta ❤️ 🎉</h1>
+
+        <img src="prajukta.jpg" class="photo" alt="Prajukta">
+
+        <p>
+            Happy Birthday, Princess! 🎂❤️<br><br>
+
+            Thank you for being such a special part of my life.
+            Your smile brightens even my toughest days,
+            and your presence makes everything feel a little more beautiful.
+
+            May this birthday bring you endless happiness,
+            success, laughter, and all the love you deserve.
+
+            Keep shining, keep dreaming,
+            and never stop being the amazing person you are. ✨🥰
+        </p>
+
+        <button onclick="showLoveLetter()">
+            Open Your Birthday Gift 🎁
+        </button>
+
+        <div id="letter" class="hidden">
+            <p>
+                💌 And just like the song says...
+                <br><br>
+                <b>"I found the girl I was looking for."</b>
+                <br><br>
+                Thank you for being you.
+                I hope your special day is filled with happiness,
+                love, and beautiful memories.
+                <br><br>
+                Happy Birthday, Prajukta. ❤️👑
+            </p>
+        </div>
+
     </div>
 
 </div>
 
+<!-- Music -->
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
 <script>
-function showSurprise() {
-    document.getElementById("surprise").style.display = "block";
+function nextScreen(next) {
+    document.querySelectorAll(".container > div").forEach(div => {
+        div.classList.add("hidden");
+    });
+
+    document.getElementById("screen" + next).classList.remove("hidden");
+}
+
+function showBirthday() {
+    document.querySelectorAll(".container > div").forEach(div => {
+        div.classList.add("hidden");
+    });
+
+    document.getElementById("birthday").classList.remove("hidden");
+
+    document.getElementById("music").play();
+
+    startConfetti();
+}
+
+function showLoveLetter() {
+    document.getElementById("letter").classList.remove("hidden");
 }
 
 // Confetti
@@ -146,37 +224,39 @@ const ctx = canvas.getContext("2d");
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
-const pieces = [];
+const confetti = [];
 
 for(let i = 0; i < 150; i++) {
-    pieces.push({
+    confetti.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        size: Math.random() * 8 + 4,
+        size: Math.random() * 8 + 3,
         speed: Math.random() * 3 + 2,
-        color: `hsl(${Math.random() * 360}, 100%, 50%)`
+        color: `hsl(${Math.random() * 360},100%,50%)`
     });
 }
 
-function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+function startConfetti() {
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    pieces.forEach(p => {
-        ctx.fillStyle = p.color;
-        ctx.fillRect(p.x, p.y, p.size, p.size);
+        confetti.forEach(c => {
+            ctx.fillStyle = c.color;
+            ctx.fillRect(c.x, c.y, c.size, c.size);
 
-        p.y += p.speed;
+            c.y += c.speed;
 
-        if(p.y > canvas.height) {
-            p.y = -10;
-            p.x = Math.random() * canvas.width;
-        }
-    });
+            if(c.y > canvas.height) {
+                c.y = -10;
+                c.x = Math.random() * canvas.width;
+            }
+        });
 
-    requestAnimationFrame(draw);
+        requestAnimationFrame(animate);
+    }
+
+    animate();
 }
-
-draw();
 
 window.addEventListener("resize", () => {
     canvas.width = window.innerWidth;
